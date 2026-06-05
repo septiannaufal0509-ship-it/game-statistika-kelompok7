@@ -1,0 +1,1027 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --brown: #663b12;
+  --brown-dark: #4a2708;
+  --orange: #ff941f;
+  --orange-dark: #d76500;
+  --green: #69ef32;
+  --green-dark: #2fad1d;
+  --cream: #fff7e8;
+  --text: #3d332b;
+  --shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#dcefff, #f4fbff);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--text);
+}
+
+.wrapper {
+  width: min(100%, 1050px);
+}
+
+h1 {
+  margin: 0 0 6px;
+  text-align: center;
+  color: #5b320f;
+  text-shadow: 2px 2px #ffffff;
+  font-size: clamp(24px, 4vw, 42px);
+}
+
+.subtitle {
+  margin: 0 0 14px;
+  text-align: center;
+  font-weight: 700;
+  color: #58616b;
+}
+
+.stage {
+  position: relative;
+  min-height: 610px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 5px solid #7a8aa1;
+  border-radius: 18px;
+  background: linear-gradient(#83d6ff 0 52%, #79c74c 52% 68%, #97edff 68% 100%);
+  box-shadow: var(--shadow);
+}
+
+.sky-detail {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.8) 0 36px, transparent 37px),
+    radial-gradient(circle at 23% 16%, rgba(255, 255, 255, 0.65) 0 28px, transparent 29px),
+    radial-gradient(circle at 70% 17%, rgba(255, 255, 255, 0.6) 0 32px, transparent 33px);
+}
+
+.hill-back,
+.hill-front,
+.land,
+.water {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.hill-back {
+  bottom: 36%;
+  height: 30%;
+  opacity: 0.55;
+  background:
+    radial-gradient(100% 130% at 10% 100%, #3f8f37 0 35%, transparent 36%),
+    radial-gradient(100% 130% at 45% 100%, #347d2f 0 38%, transparent 39%),
+    radial-gradient(100% 130% at 80% 100%, #3f8f37 0 35%, transparent 36%);
+}
+
+.hill-front {
+  bottom: 33%;
+  height: 20%;
+  background:
+    radial-gradient(95% 125% at 15% 100%, #5ab143 0 36%, transparent 37%),
+    radial-gradient(90% 125% at 50% 100%, #4d9d39 0 38%, transparent 39%),
+    radial-gradient(95% 125% at 83% 100%, #5ab143 0 36%, transparent 37%);
+}
+
+.land {
+  bottom: 29%;
+  height: 10%;
+  background: linear-gradient(#a7ef57 0 30%, #6faf2f 30% 100%);
+  border-top: 4px solid #c5ff70;
+  border-bottom: 6px solid #75410f;
+}
+
+.water {
+  bottom: 0;
+  height: 29%;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.45) 0 24px, transparent 25px),
+    radial-gradient(circle at 63% 44%, rgba(255, 255, 255, 0.35) 0 18px, transparent 19px),
+    linear-gradient(#91ebff, #63cef8);
+}
+
+/* HUD: nyawa, score, dan progress di kiri atas */
+.hud {
+  position: absolute;
+  z-index: 8;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hud-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.life-panel {
+  width: fit-content;
+  min-width: 88px;
+  min-height: 62px;
+  padding: 8px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #7c441b;
+  border: 4px solid #b77843;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.heart {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: #9d551f;
+  border-radius: 12px;
+  font-size: 30px;
+  box-shadow: inset 0 -4px rgba(0, 0, 0, 0.18);
+}
+
+.heart.dead {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.hud-info-box {
+  display: flex;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 247, 232, 0.95);
+  border: 4px solid #c6d0e2;
+  border-radius: 18px;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.14);
+}
+
+.mini-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #4e5d74;
+}
+
+.mini-score strong {
+  min-width: 58px;
+  padding: 4px 10px;
+  text-align: center;
+  color: #ffffff;
+  background: var(--orange);
+  border-radius: 10px;
+  box-shadow: inset 0 -4px rgba(0, 0, 0, 0.15);
+}
+
+.timer-panel {
+  min-width: 220px;
+  padding: 10px;
+  background: linear-gradient(#d87d28, #9f4617);
+  border: 4px solid #75330d;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.timer-panel span {
+  display: block;
+  padding: 8px 18px;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(#ffb43d, #ff8613);
+  border: 3px solid #ffdda4;
+  border-radius: 14px;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Area soal */
+.question-area {
+  position: absolute;
+  z-index: 4;
+  top: 120px;
+  left: 20px;
+  width: min(43%, 430px);
+}
+
+.label-soal {
+  width: fit-content;
+  padding: 14px 22px;
+  margin-bottom: 10px;
+  background: var(--brown);
+  color: #ffa53c;
+  border-radius: 19px;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900;
+  box-shadow: var(--shadow);
+}
+
+.question-box {
+  min-height: 138px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 5px solid #d2e5fb;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  font-size: clamp(20px, 2.3vw, 30px);
+  line-height: 1.3;
+  font-weight: 900;
+}
+
+.question-info {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #425a72;
+}
+
+/* Karakter manusia duduk */
+.character-area {
+  position: absolute;
+  z-index: 5;
+  top: 112px;
+  left: 57%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  gap: 8px;
+}
+
+.human-scene {
+  position: relative;
+  width: 380px;
+  height: 320px;
+}
+
+.human {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 240px;
+  height: 230px;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 142px;
+  height: 136px;
+  transform: translateX(-50%);
+  background: #f7c79f;
+  border-radius: 50%;
+  z-index: 6;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.hair {
+  position: absolute;
+  z-index: 7;
+  top: -6px;
+  left: 50%;
+  width: 152px;
+  height: 76px;
+  transform: translateX(-50%);
+  background: #4f260d;
+  border-radius: 70px 70px 34px 34px;
+}
+
+.hair::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  width: 90px;
+  height: 45px;
+  background: #4f260d;
+  border-radius: 0 0 55px 24px;
+  transform: rotate(-12deg);
+}
+
+.hair::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 25px;
+  width: 58px;
+  height: 40px;
+  background: #4f260d;
+  border-radius: 0 0 16px 44px;
+  transform: rotate(16deg);
+}
+
+.human-eye {
+  position: absolute;
+  z-index: 8;
+  top: 58px;
+  width: 17px;
+  height: 17px;
+  background: #ffffff;
+  border-radius: 50%;
+}
+
+.human-eye::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: #3b150b;
+  border-radius: 50%;
+}
+
+.human-eye-left {
+  left: 38px;
+}
+
+.human-eye-right {
+  right: 38px;
+}
+
+.human-nose {
+  position: absolute;
+  z-index: 8;
+  top: 74px;
+  left: 50%;
+  width: 17px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: #e7a98a;
+  border-radius: 50%;
+}
+
+.human-mouth {
+  position: absolute;
+  z-index: 8;
+  top: 94px;
+  left: 50%;
+  width: 40px;
+  height: 18px;
+  transform: translateX(-50%);
+  background: #8b1d26;
+  border-radius: 0 0 40px 40px;
+  overflow: hidden;
+}
+
+.human-mouth::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  height: 7px;
+  background: #ffffff;
+  border-radius: 0 0 12px 12px;
+}
+
+.cheek {
+  position: absolute;
+  z-index: 8;
+  top: 82px;
+  width: 22px;
+  height: 14px;
+  background: rgba(234, 102, 74, 0.28);
+  border-radius: 50%;
+}
+
+.cheek-left {
+  left: 21px;
+}
+
+.cheek-right {
+  right: 21px;
+}
+
+.neck {
+  position: absolute;
+  top: 117px;
+  left: 50%;
+  width: 34px;
+  height: 35px;
+  transform: translateX(-50%);
+  background: #efb78f;
+  z-index: 3;
+  border-radius: 0 0 16px 16px;
+}
+
+.torso {
+  position: absolute;
+  left: 50%;
+  top: 136px;
+  width: 142px;
+  height: 100px;
+  transform: translateX(-50%);
+  background: #83be37;
+  border-radius: 28px 28px 16px 16px;
+  z-index: 3;
+  box-shadow: inset 0 -8px rgba(79, 143, 36, 0.28);
+}
+
+.collar {
+  position: absolute;
+  top: -3px;
+  width: 44px;
+  height: 28px;
+  background: #ffffff;
+  z-index: 4;
+}
+
+.collar-left {
+  left: 28px;
+  clip-path: polygon(0 0, 100% 0, 76% 100%, 8% 52%);
+}
+
+.collar-right {
+  right: 28px;
+  clip-path: polygon(0 0, 100% 0, 92% 52%, 24% 100%);
+}
+
+/* Tangan */
+.arm {
+  position: absolute;
+  top: 160px;
+  width: 92px;
+  height: 20px;
+  background: #f2bf97;
+  border-radius: 18px;
+  transform-origin: 12px 10px;
+  z-index: 7;
+  box-shadow: inset 0 -3px rgba(184, 115, 75, 0.18);
+}
+
+.arm .hand {
+  position: absolute;
+  right: -8px;
+  top: -5px;
+  width: 26px;
+  height: 26px;
+  background: #f2bf97;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px rgba(184, 115, 75, 0.18);
+}
+
+.arm-left {
+  left: 18px;
+  transform: rotate(20deg);
+}
+
+.arm-right {
+  right: 10px;
+  transform: rotate(-22deg);
+}
+
+/* Meja dan piring */
+.desk {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  width: 340px;
+  height: 66px;
+  transform: translateX(-50%);
+  background: #dcc39a;
+  border-bottom: 10px solid #b88c62;
+  border-radius: 8px;
+  z-index: 2;
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.12);
+}
+
+.desk-plate {
+  position: absolute;
+  left: 50%;
+  bottom: 65px;
+  width: 132px;
+  height: 42px;
+  transform: translateX(-50%);
+  background: #f5f9ff;
+  border: 4px solid #cad9e7;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.plate-shadow {
+  position: absolute;
+  inset: 8px 18px;
+  background: rgba(114, 141, 168, 0.12);
+  border-radius: 50%;
+}
+
+.mini-serabi,
+.flying-serabi {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff0ad 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 50%, #f8e1a4 0 45%, #d69843 46% 76%, #924d16 77% 100%);
+  border: 3px solid #8d4a16;
+  box-shadow: inset 0 -4px rgba(120, 57, 10, 0.18);
+}
+
+.mini-serabi {
+  position: absolute;
+  left: 44px;
+  top: 1px;
+  z-index: 3;
+}
+
+.mini-serabi-two {
+  left: 66px;
+  top: 8px;
+  transform: scale(0.86);
+}
+
+.milk-glass {
+  position: absolute;
+  right: 42px;
+  bottom: 66px;
+  width: 42px;
+  height: 70px;
+  z-index: 3;
+  background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(216, 237, 255, 0.7));
+  border: 4px solid rgba(180, 210, 230, 0.9);
+  border-top-width: 5px;
+  border-radius: 6px 6px 14px 14px;
+}
+
+.milk-glass::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 8px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 2px 2px 8px 8px;
+}
+
+.flying-serabi {
+  position: absolute;
+  left: 195px;
+  top: 225px;
+  opacity: 0;
+  z-index: 30;
+}
+
+/* Animasi benar: tangan ambil serabi */
+.human-scene.eat .arm-right {
+  animation: armTakeSerabi 0.9s ease forwards;
+}
+
+.human-scene.eat .flying-serabi {
+  animation: eatSerabi 0.9s ease forwards;
+}
+
+@keyframes armTakeSerabi {
+  0% {
+    transform: rotate(-22deg);
+  }
+
+  35% {
+    transform: rotate(25deg) translate(-18px, 18px);
+  }
+
+  70% {
+    transform: rotate(-52deg) translate(-26px, -50px);
+  }
+
+  100% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes eatSerabi {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.65);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translate(-5px, -28px) scale(1);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate(-12px, -82px) scale(0.85);
+  }
+
+  90% {
+    opacity: 1;
+    transform: translate(-15px, -118px) scale(0.55);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-15px, -118px) scale(0.25);
+  }
+}
+
+/* Ekspresi menang dan salah */
+.human.happy .human-mouth {
+  width: 46px;
+  height: 22px;
+  border-radius: 0 0 44px 44px;
+}
+
+.human.choke .human-mouth {
+  width: 28px;
+  height: 28px;
+  background: #5b1717;
+  border-radius: 50%;
+}
+
+.human.choke .human-mouth::after {
+  display: none;
+}
+
+.human.dead {
+  filter: grayscale(0.22) saturate(0.8);
+}
+
+.human-scene.choke {
+  animation: shakeChoke 0.5s linear 2;
+}
+
+@keyframes shakeChoke {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+.bubble {
+  max-width: 350px;
+  padding: 10px 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 4px solid #d2e5fb;
+  border-radius: 18px;
+  font-weight: 900;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Pilihan jawaban serabi */
+.answer-frame {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 18px;
+  width: min(92%, 910px);
+  min-height: 185px;
+  padding: 22px 24px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 14px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 11px solid var(--green);
+  border-radius: 44px;
+  box-shadow: var(--shadow);
+}
+
+.serabi {
+  position: relative;
+  width: 150px;
+  height: 126px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.serabi:hover:not(:disabled) {
+  transform: translateY(-8px) scale(1.04);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.18));
+}
+
+.serabi:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.serabi-label {
+  position: absolute;
+  z-index: 4;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #ff4b4b;
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.serabi-body {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 96px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #fff0ad 0 16%, transparent 17%),
+    radial-gradient(circle at 66% 40%, #f3c871 0 10%, transparent 11%),
+    radial-gradient(circle at 52% 60%, #f8de92 0 9%, transparent 10%),
+    radial-gradient(circle at 50% 50%, #f9ebb3 0 46%, #d69745 47% 77%, #914b14 78% 100%);
+  border: 5px solid #874614;
+  box-shadow: inset 0 -12px rgba(120, 57, 10, 0.18), 0 10px 16px rgba(0, 0, 0, 0.15);
+}
+
+.serabi-hole {
+  position: absolute;
+  z-index: 3;
+  top: 62px;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  border: 5px solid #111111;
+  border-radius: 50%;
+}
+
+.serabi-value {
+  position: absolute;
+  z-index: 4;
+  top: 62px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #5d2e00;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.serabi.correct {
+  filter: drop-shadow(0 0 18px rgba(74, 222, 128, 0.95));
+}
+
+.serabi.wrong {
+  filter: drop-shadow(0 0 18px rgba(255, 48, 48, 0.95));
+}
+
+/* Modal */
+.modal {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background: rgba(24, 34, 50, 0.45);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(94%, 610px);
+  padding: 26px;
+  background: #fffdf8;
+  border: 5px solid #b8ccde;
+  border-radius: 26px;
+  text-align: center;
+  box-shadow: 0 24px 45px rgba(0, 0, 0, 0.27);
+}
+
+.modal-card h2 {
+  margin: 0 0 12px;
+  color: #5d340f;
+  font-size: 34px;
+}
+
+.modal-card p,
+.modal-card li {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.modal-card ul {
+  width: fit-content;
+  margin: 16px auto;
+  text-align: left;
+}
+
+.btn-main {
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 26px;
+  color: #ffffff;
+  background: linear-gradient(#ffb733, #ff850f);
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 9px 16px rgba(0, 0, 0, 0.18);
+}
+
+.btn-main:hover {
+  filter: brightness(1.05);
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .character-area {
+    left: 58%;
+  }
+
+  .human-scene {
+    transform: scale(0.9);
+    transform-origin: top center;
+  }
+
+  .question-area {
+    width: min(42%, 390px);
+  }
+}
+
+@media (max-width: 780px) {
+  .stage {
+    min-height: 880px;
+    aspect-ratio: auto;
+  }
+
+  .hud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hud-top-left {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .hud-info-box {
+    flex-wrap: wrap;
+  }
+
+  .timer-panel {
+    align-self: flex-end;
+    min-width: 170px;
+  }
+
+  .timer-panel span {
+    font-size: 26px;
+  }
+
+  .question-area {
+    top: 185px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+  }
+
+  .question-box {
+    min-height: auto;
+    font-size: 21px;
+  }
+
+  .character-area {
+    top: 360px;
+    left: 50%;
+  }
+
+  .human-scene {
+    width: 320px;
+    height: 280px;
+    transform: scale(0.86);
+    transform-origin: top center;
+  }
+
+  .desk {
+    width: 310px;
+  }
+
+  .answer-frame {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: auto;
+    padding: 18px 8px;
+    bottom: 14px;
+  }
+
+  .serabi {
+    width: 100%;
+    height: 112px;
+  }
+}
+
+
+/* ================================================= */
+/* UPDATE 1: 5 SERABI DI PIRING, BERKURANG SAAT BENAR */
+/* ================================================= */
+
+.desk-plate {
+  width: 150px;
+  height: 46px;
+  z-index: 10;
+  bottom: 62px;
+}
+
+.mini-serabi {
+  position: absolute;
+  z-index: 11;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cake-1 {
+  left: 24px;
+  top: 10px;
+  transform: scale(0.78);
+}
+
+.cake-2 {
+  left: 45px;
+  top: 2px;
+  transform: scale(0.86);
+}
+
+.cake-3 {
+  left: 67px;
+  top: 11px;
+  transform: scale(0.8);
+}
+
+.cake-4 {
+  left: 88px;
+  top: 4px;
+  transform: scale(0.84);
+}
+
+.cake-5 {
+  left: 57px;
+  top: 17px;
+  transform: scale(0.74);
+}
+
+.mini-serabi.eaten {
+  opacity: 0;
+  transform: scale(0.2);
+  pointer-events: none;
+}
+
+/* posisi serabi terbang sudah dipasin agar masuk mulut */
+.flying-serabi {
+  left: 195px;
+  top: 225px;
+  z-index: 30;
+}
+
+@keyframes eatSerabi {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.65);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translate(-5px, -28px) scale(1);
+  }
+
+  72% {
+    opacity: 1;
+    transform: translate(-12px, -82px) scale(0.85);
+  }
+
+  90% {
+    opacity: 1;
+    transform: translate(-15px, -118px) scale(0.55);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-15px, -118px) scale(0.25);
+  }
+}
