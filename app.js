@@ -10,7 +10,7 @@ const QUESTION_BANK = [
   { q: "Median dari 1, 3, 5, 7, 9, 11, 13 adalah ...", options: [5, 6, 7, 8], answer: 2 },
   { q: "Jangkauan data 20, 22, 25, 31 adalah ...", options: [9, 10, 11, 12], answer: 2 },
   { q: "Rata-rata dari 5, 5, 5, 5 adalah ...", options: [4, 5, 6, 7], answer: 1 },
-  { q: "Modus dari 2, 2, 3, 3, 4 adalah ...", options: ["2 saja", "3 saja", "2 dan 3", 4], answer: 2 },
+  { q: "Modus dari 2, 2, 3, 3, 4 adalah ...", options: [2, 3, 2&3, 4], answer: 2 },
   { q: "Median dari 6, 8, 10, 12, 14 adalah ...", options: [8, 9, 10, 11], answer: 2 },
   { q: "Rata-rata dari 3, 6, 9, 12, 15 adalah ...", options: [8, 9, 10, 11], answer: 1 },
   { q: "Jangkauan data 4, 7, 11, 13, 15 adalah ...", options: [9, 10, 11, 12], answer: 2 },
